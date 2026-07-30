@@ -39,3 +39,9 @@ SIP — Session Initiation Protocol — used for VoIP. Unusual on a web server. 
 - Nmap 7.98
 - Kali Linux terminal
 - Manual log analysis
+
+- ## MITRE ATT&CK Mapping
+
+| Technique | ID | Description |
+|---|---|---|
+| Active Reconnaissance | T1595 | Nmap used to enumerate open ports and service versions |
