@@ -17,13 +17,13 @@ Nmap service version scan analysis — port enumeration, flag identification, an
 Version from 2014. Outdated SSH with known CVEs. Internet-facing server running ancient software is a patching priority.
 
 ### Flag 2 — Ports 135, 139, 445 Filtered
-Windows services (MSRPC, NetBIOS, SMB) showing on a Linux host. These are the ports WannaCry ransomware exploited. Filtered means a firewall is blocking probes but something is behind that wall.
+Nmap labels these MSRPC, NetBIOS, and SMB based on the standard service for each port number. "Filtered" means no response was received, so no service was actually identified. This indicates a firewall silently dropping probes to ports commonly abused by worms such as WannaCry. Noted as expected hardening, not a vulnerability.
 
 ### Flag 3 — Port 31337 tcpwrapped
 Port 31337 has documented history as the default port for Back Orifice, one of the first RATs ever built. Open port 31337 on any unknown host gets escalated immediately.
 
 ### Flag 4 — Port 5060 tcpwrapped
-SIP — Session Initiation Protocol — used for VoIP. Unusual on a web server. Possible covert channel.
+Port 5060 is the standard SIP (Session Initiation Protocol) port for VoIP. "tcpwrapped" means the TCP handshake completed but the connection closed before any data was sent, so the service could not be identified. Hypothesis: unexpected service on a web server. Next step: banner grab or deeper scan to confirm what is listening.
 
 ## Triage Note
 
@@ -44,4 +44,4 @@ SIP — Session Initiation Protocol — used for VoIP. Unusual on a web server. 
 
 | Technique | ID | Description |
 |---|---|---|
-| Active Reconnaissance | T1595 | Nmap used to enumerate open ports and service versions |
+| Active Scanning | T1595 | Nmap used to enumerate open ports and service versions |
